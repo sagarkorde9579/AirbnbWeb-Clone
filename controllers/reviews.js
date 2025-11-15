@@ -8,7 +8,8 @@ module.exports.createReview = async (req, res) => {
     }
 
     let newReview = new Review(req.body.review);
-    newReview.author = req.user._id;
+    // newReview.author = req.user._id;
+    newReview._id = req.user._id;
     console.log(newReview.author);
     listing.reviews.push(newReview);
 
